@@ -1,7 +1,4 @@
-# Construct Functions
-Contain functions for preparing dataset into a graph format.
-
-## construct.get_connection_table
+# construct.get_connection_table
 `get_connection_table(dfCorr: pd.core.frame.DataFrame, source: str, target: str, relationship_type: str = None)` -> DataFrame <br/>
 > Return connection DataFrame table. <br/>
 
@@ -27,7 +24,7 @@ Contain functions for preparing dataset into a graph format.
 **Output:** DataFrame with `source`, `target`, and `relationship_type` (if specified) columns.
 
 ---
-## construct.node_indices
+# construct.node_indices
 `node_indices(dfConn: pd.core.frame.DataFrame, source: str, target: str)`<br/>
 > Return 4 dictionaries that map the associated item to index. <br/>
 
@@ -49,7 +46,7 @@ Contain functions for preparing dataset into a graph format.
 |`idx_to_target`|`Dictionary`|Map target index to associated title.|```{0: 'item_A', 1: 'item_B', 2: 'item_C',}```|
 
 ---
-## construct.map_to_idx
+# construct.map_to_idx
 `map_to_idx(dfConn: pd.core.frame.DataFrame, source: str, target: str, graph_type='homo', inplace=False, dropna=True)` -> DataFrame <br/>
 > Return Connection table DataFrame that maps `source` and `target` to its associated index.
 
