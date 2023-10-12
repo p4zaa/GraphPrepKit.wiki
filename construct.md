@@ -1,9 +1,11 @@
 # Construct Functions
 Contain functions for preparing dataset into a graph format.
 
-#### `get_connection_table(dfCorr, source: str, target: str, relationship_type: str = None)`
-Return connection DataFrame table. <br/>
-**An example:** 
+## construct.get_connection_table
+`get_connection_table(dfCorr: pd.core.frame.DataFrame, source: str, target: str, relationship_type: str = None)` -> DataFrame <br/>
+> Return connection DataFrame table. <br/>
+
+**Examples:** 
 
 ```python
 >>> get_connection_table(user_item_df, source='user', target='item', relationship_type='HAS_BOUGHT')
@@ -25,9 +27,11 @@ Return connection DataFrame table. <br/>
 **Output:** DataFrame with `source`, `target`, and `relationship_type` (if specified) columns.
 
 ---
-#### `node_indices(dfConn, source: str, target: str)`
-Return 4 dictionaries that map the associated item to index. <br/>
-**Note:** This function will be called by `map_to_idx` function.
+## construct.node_indices
+`node_indices(dfConn: pd.core.frame.DataFrame, source: str, target: str)`<br/>
+> Return 4 dictionaries that map the associated item to index. <br/>
+
+**ℹ️ Note:** This function will be called by `map_to_idx` function.
 
 **Parameters:**
 |Parameter|Type|Description|
@@ -45,8 +49,9 @@ Return 4 dictionaries that map the associated item to index. <br/>
 |`idx_to_target`|`Dictionary`|Map target index to associated title.|```{0: 'item_A', 1: 'item_B', 2: 'item_C',}```|
 
 ---
-#### `map_to_idx(dfConn: pd.core.frame.DataFrame, source: str, target: str, graph_type='homo', inplace=False, dropna=True)`
-Return Connection table DataFrame that maps `source` and `target` to its associated index.
+## construct.map_to_idx
+`map_to_idx(dfConn: pd.core.frame.DataFrame, source: str, target: str, graph_type='homo', inplace=False, dropna=True)` -> DataFrame <br/>
+> Return Connection table DataFrame that maps `source` and `target` to its associated index.
 
 **Parameters:**
 |Parameter|Type|Description|
